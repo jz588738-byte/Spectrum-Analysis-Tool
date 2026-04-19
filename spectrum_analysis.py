@@ -19,7 +19,6 @@ def mouse_action(event, x, y, flags, param):
         real_x = min(real_x, img.shape[1] - 1)
         real_y = min(real_y, img.shape[0] - 1)
         
-        b, r, g = img[real_y, real_x]
 
         dynamic_scale = max(display_img.shape[1] / 1500, 0.5)
         # 厚度也要根據圖片大小調整，大圖用厚一點
