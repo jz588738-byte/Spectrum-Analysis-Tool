@@ -5,14 +5,14 @@ from tkinter import filedialog
 
 root = tk.Tk()
 root.withdraw()
-
+#滑鼠的移動事件
 def mouse_action(event, x, y, flags, param):
     global display_img, scale_ratio
     
     if event == cv2.EVENT_MOUSEMOVE:
         
         canvas = display_img.copy()  
-
+        #計算滑鼠在原圖的座標
         real_x = int(x / scale_ratio)
         real_y = int(y / scale_ratio)
 
@@ -36,7 +36,7 @@ def mouse_action(event, x, y, flags, param):
 
         cv2.imshow('Spectrum Analysis', canvas)
 
-
+#讓使用者選擇圖片
 image_path = filedialog.askopenfilename(
     title='請選擇你的圖片',
     filetypes=[('Lmage files', '*.jpg *.png')]
@@ -49,10 +49,8 @@ if image_path:
 
     max_height = 980
 
-
-
     h, w = img.shape[:2]
-    
+    #等比縮小圖片
     scale_ratio = max_height/ h if h > max_height else 1.0
 
     display_img = cv2.resize(img, (int(w * scale_ratio), int(h * scale_ratio)))
